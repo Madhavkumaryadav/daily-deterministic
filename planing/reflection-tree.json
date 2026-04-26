@@ -1,0 +1,508 @@
+{
+  "tree_id": "eod_reflection_tree_v1",
+  "start_node_id": "start_eod",
+  "nodes": [
+    {
+      "id": "start_eod",
+      "type": "start",
+      "text": "Welcome to your end-of-day reflection. Choose what fits your day best.",
+      "options": [
+        {
+          "text": "Begin reflection",
+          "target_node_id": "axis1_q1"
+        }
+      ],
+      "signals": []
+    },
+    {
+      "id": "axis1_q1",
+      "type": "question",
+      "text": "When a deliverable is criticized late, what is your first interpretation?",
+      "options": [
+        {
+          "text": "I need earlier criteria alignment and can shape the draft better. [axis1:internal]",
+          "target_node_id": "axis1_q2"
+        },
+        {
+          "text": "Acceptance depends mostly on reviewer preference that week. [axis1:external]",
+          "target_node_id": "axis1_q2"
+        },
+        {
+          "text": "I can ask for concrete examples and recalibrate tradeoff framing. [axis1:internal]",
+          "target_node_id": "axis1_q2"
+        },
+        {
+          "text": "Strong work can still be dismissed for reasons outside the work. [axis1:external]",
+          "target_node_id": "axis1_q2"
+        }
+      ],
+      "signals": [
+        "axis1"
+      ]
+    },
+    {
+      "id": "axis1_q2",
+      "type": "question",
+      "text": "A dependency slips and your timeline moves. Which thought is closest?",
+      "options": [
+        {
+          "text": "I can redesign sequencing to reduce single-point dependency risk. [axis1:internal]",
+          "target_node_id": "axis1_q3"
+        },
+        {
+          "text": "Upstream shifts make timing mostly out of my hands. [axis1:external]",
+          "target_node_id": "axis1_q3"
+        },
+        {
+          "text": "I can flag risk earlier and negotiate fallback paths. [axis1:internal]",
+          "target_node_id": "axis1_q3"
+        },
+        {
+          "text": "Cross-team delays are structurally unavoidable here. [axis1:external]",
+          "target_node_id": "axis1_q3"
+        }
+      ],
+      "signals": [
+        "axis1"
+      ]
+    },
+    {
+      "id": "axis1_q3",
+      "type": "question",
+      "text": "You underperform in a key capability. What do you think next?",
+      "options": [
+        {
+          "text": "I can close this with deliberate practice and short feedback loops. [axis1:internal]",
+          "target_node_id": "axis1_q4"
+        },
+        {
+          "text": "Growth chances depend heavily on visibility and sponsorship. [axis1:external]",
+          "target_node_id": "axis1_q4"
+        },
+        {
+          "text": "I can create reps through adjacent tasks and targeted critique. [axis1:internal]",
+          "target_node_id": "axis1_q4"
+        },
+        {
+          "text": "Some performance ceilings are mostly natural strengths. [axis1:external]",
+          "target_node_id": "axis1_q4"
+        }
+      ],
+      "signals": [
+        "axis1"
+      ]
+    },
+    {
+      "id": "axis1_q4",
+      "type": "question",
+      "text": "A meeting you led had low engagement. What seems most accurate?",
+      "options": [
+        {
+          "text": "I can redesign format, pre-wire attendees, and test facilitation rhythm. [axis1:internal]",
+          "target_node_id": "axis1_decision_last2"
+        },
+        {
+          "text": "Engagement is mostly driven by org fatigue, not my choices. [axis1:external]",
+          "target_node_id": "axis1_decision_last2"
+        },
+        {
+          "text": "I can adapt the structure to participant decision needs. [axis1:internal]",
+          "target_node_id": "axis1_decision_last2"
+        },
+        {
+          "text": "Participation patterns are mostly hierarchy and calendar pressure. [axis1:external]",
+          "target_node_id": "axis1_decision_last2"
+        }
+      ],
+      "signals": [
+        "axis1"
+      ]
+    },
+    {
+      "id": "axis1_decision_last2",
+      "type": "decision",
+      "text": "Routing based on last two Axis 1 signals.",
+      "options": [
+        {
+          "text": "Internal lean",
+          "target_node_id": "axis1_reflection_internal"
+        },
+        {
+          "text": "External lean",
+          "target_node_id": "axis1_reflection_external"
+        }
+      ],
+      "signals": [],
+      "routing_rules": "Read the last two selections from axis1_q3 and axis1_q4. If both selected options include [axis1:internal], route to axis1_reflection_internal. Otherwise route to axis1_reflection_external."
+    },
+    {
+      "id": "axis1_reflection_internal",
+      "type": "reflection",
+      "text": "You already notice points of agency. Go one layer deeper: what lever can you influence tomorrow that you usually overlook?",
+      "options": [
+        {
+          "text": "Continue",
+          "target_node_id": "axis1_bridge_to_axis2"
+        }
+      ],
+      "signals": [
+        "axis1:internal"
+      ]
+    },
+    {
+      "id": "axis1_reflection_external",
+      "type": "reflection",
+      "text": "Constraints are real. Within those constraints, name one move you can control tomorrow that would still improve the outcome.",
+      "options": [
+        {
+          "text": "Continue",
+          "target_node_id": "axis1_bridge_to_axis2"
+        }
+      ],
+      "signals": [
+        "axis1:external"
+      ]
+    },
+    {
+      "id": "axis1_bridge_to_axis2",
+      "type": "bridge",
+      "text": "Next axis: Orientation. Now reflect on whether your stance today was more contribution-led or entitlement-led.",
+      "options": [
+        {
+          "text": "Go to Axis 2",
+          "target_node_id": "axis2_q1"
+        }
+      ],
+      "signals": []
+    },
+    {
+      "id": "axis2_q1",
+      "type": "question",
+      "text": "When priorities changed suddenly, what was your dominant reaction?",
+      "options": [
+        {
+          "text": "I looked for how to reduce team load and keep value delivery intact. [axis2:contribution]",
+          "target_node_id": "axis2_q2"
+        },
+        {
+          "text": "I focused first on how this disrupted what I had already earned. [axis2:entitlement]",
+          "target_node_id": "axis2_q2"
+        },
+        {
+          "text": "I asked what outcome mattered most now and adapted my effort. [axis2:contribution]",
+          "target_node_id": "axis2_q2"
+        },
+        {
+          "text": "I felt I should not have to absorb another shift after prior effort. [axis2:entitlement]",
+          "target_node_id": "axis2_q2"
+        }
+      ],
+      "signals": [
+        "axis2"
+      ]
+    },
+    {
+      "id": "axis2_q2",
+      "type": "question",
+      "text": "In a collaboration mismatch, what thought was strongest?",
+      "options": [
+        {
+          "text": "I should clarify expectations and improve shared execution. [axis2:contribution]",
+          "target_node_id": "axis2_q3"
+        },
+        {
+          "text": "Others should have matched my standard without extra effort from me. [axis2:entitlement]",
+          "target_node_id": "axis2_q3"
+        },
+        {
+          "text": "I can adjust my communication to make coordination easier. [axis2:contribution]",
+          "target_node_id": "axis2_q3"
+        },
+        {
+          "text": "After what I already contribute, I should not need to compensate. [axis2:entitlement]",
+          "target_node_id": "axis2_q3"
+        }
+      ],
+      "signals": [
+        "axis2"
+      ]
+    },
+    {
+      "id": "axis2_q3",
+      "type": "question",
+      "text": "A visible opportunity opened. What lens came first?",
+      "options": [
+        {
+          "text": "How can I create value for the team outcome through this? [axis2:contribution]",
+          "target_node_id": "axis2_q4"
+        },
+        {
+          "text": "Given my effort, this should come to me by default. [axis2:entitlement]",
+          "target_node_id": "axis2_q4"
+        },
+        {
+          "text": "What responsibility can I take to make this initiative succeed? [axis2:contribution]",
+          "target_node_id": "axis2_q4"
+        },
+        {
+          "text": "If I do not get this, the system is not recognizing what I deserve. [axis2:entitlement]",
+          "target_node_id": "axis2_q4"
+        }
+      ],
+      "signals": [
+        "axis2"
+      ]
+    },
+    {
+      "id": "axis2_q4",
+      "type": "question",
+      "text": "At day end, what metric feels most important?",
+      "options": [
+        {
+          "text": "The value I helped unlock for others and the mission. [axis2:contribution]",
+          "target_node_id": "axis2_decision_last2"
+        },
+        {
+          "text": "Whether I received what I believed I was owed. [axis2:entitlement]",
+          "target_node_id": "axis2_decision_last2"
+        },
+        {
+          "text": "How much shared progress my actions enabled. [axis2:contribution]",
+          "target_node_id": "axis2_decision_last2"
+        },
+        {
+          "text": "Whether my personal return matched my expectation. [axis2:entitlement]",
+          "target_node_id": "axis2_decision_last2"
+        }
+      ],
+      "signals": [
+        "axis2"
+      ]
+    },
+    {
+      "id": "axis2_decision_last2",
+      "type": "decision",
+      "text": "Routing based on last two Axis 2 signals.",
+      "options": [
+        {
+          "text": "Contribution lean",
+          "target_node_id": "axis2_reflection_contribution"
+        },
+        {
+          "text": "Entitlement lean",
+          "target_node_id": "axis2_reflection_entitlement"
+        }
+      ],
+      "signals": [],
+      "routing_rules": "Read the last two selections from axis2_q3 and axis2_q4. If both selected options include [axis2:contribution], route to axis2_reflection_contribution. Otherwise route to axis2_reflection_entitlement."
+    },
+    {
+      "id": "axis2_reflection_contribution",
+      "type": "reflection",
+      "text": "You leaned toward contribution. Raise the bar: where can you create value without overextending or rescuing?",
+      "options": [
+        {
+          "text": "Continue",
+          "target_node_id": "axis2_bridge_to_axis3"
+        }
+      ],
+      "signals": [
+        "axis2:contribution"
+      ]
+    },
+    {
+      "id": "axis2_reflection_entitlement",
+      "type": "reflection",
+      "text": "Your needs matter. Rebalance by naming one way to increase shared value while still honoring your boundary.",
+      "options": [
+        {
+          "text": "Continue",
+          "target_node_id": "axis2_bridge_to_axis3"
+        }
+      ],
+      "signals": [
+        "axis2:entitlement"
+      ]
+    },
+    {
+      "id": "axis2_bridge_to_axis3",
+      "type": "bridge",
+      "text": "Next axis: Radius. Reflect on whether today your focus radius was mostly self-centered or other-centered.",
+      "options": [
+        {
+          "text": "Go to Axis 3",
+          "target_node_id": "axis3_q1"
+        }
+      ],
+      "signals": []
+    },
+    {
+      "id": "axis3_q1",
+      "type": "question",
+      "text": "When making a tradeoff today, what came first?",
+      "options": [
+        {
+          "text": "How this would impact my own workload and visibility first. [axis3:self]",
+          "target_node_id": "axis3_q2"
+        },
+        {
+          "text": "How this would affect teammates and downstream users first. [axis3:altru]",
+          "target_node_id": "axis3_q2"
+        },
+        {
+          "text": "How to protect my short-term comfort before broader impact. [axis3:self]",
+          "target_node_id": "axis3_q2"
+        },
+        {
+          "text": "How to reduce friction for others while keeping delivery intact. [axis3:altru]",
+          "target_node_id": "axis3_q2"
+        }
+      ],
+      "signals": [
+        "axis3"
+      ]
+    },
+    {
+      "id": "axis3_q2",
+      "type": "question",
+      "text": "A teammate needed support during your busy window. Your default stance was:",
+      "options": [
+        {
+          "text": "I prioritized my own queue first and deferred help. [axis3:self]",
+          "target_node_id": "axis3_q3"
+        },
+        {
+          "text": "I looked for a bounded way to help without derailing my work. [axis3:altru]",
+          "target_node_id": "axis3_q3"
+        },
+        {
+          "text": "I protected my plan even if the team absorbed delay. [axis3:self]",
+          "target_node_id": "axis3_q3"
+        },
+        {
+          "text": "I coordinated a quick assist or redirect to reduce team bottleneck. [axis3:altru]",
+          "target_node_id": "axis3_q3"
+        }
+      ],
+      "signals": [
+        "axis3"
+      ]
+    },
+    {
+      "id": "axis3_q3",
+      "type": "question",
+      "text": "In decisions about credit, what felt most natural?",
+      "options": [
+        {
+          "text": "Ensure my role is clearly recognized before broader acknowledgment. [axis3:self]",
+          "target_node_id": "axis3_q4"
+        },
+        {
+          "text": "Highlight team contribution and shared ownership first. [axis3:altru]",
+          "target_node_id": "axis3_q4"
+        },
+        {
+          "text": "Protect my individual narrative above collective framing. [axis3:self]",
+          "target_node_id": "axis3_q4"
+        },
+        {
+          "text": "Distribute recognition in a way that strengthens trust. [axis3:altru]",
+          "target_node_id": "axis3_q4"
+        }
+      ],
+      "signals": [
+        "axis3"
+      ]
+    },
+    {
+      "id": "axis3_q4",
+      "type": "question",
+      "text": "When planning tomorrow, which anchor dominates?",
+      "options": [
+        {
+          "text": "What advances my immediate goals first. [axis3:self]",
+          "target_node_id": "axis3_decision_last2"
+        },
+        {
+          "text": "What creates sustainable benefit for people I affect. [axis3:altru]",
+          "target_node_id": "axis3_decision_last2"
+        },
+        {
+          "text": "What minimizes my own friction regardless of ripple effects. [axis3:self]",
+          "target_node_id": "axis3_decision_last2"
+        },
+        {
+          "text": "What balances my progress with others' success conditions. [axis3:altru]",
+          "target_node_id": "axis3_decision_last2"
+        }
+      ],
+      "signals": [
+        "axis3"
+      ]
+    },
+    {
+      "id": "axis3_decision_last2",
+      "type": "decision",
+      "text": "Routing based on last two Axis 3 signals.",
+      "options": [
+        {
+          "text": "Altrucentric lean",
+          "target_node_id": "axis3_reflection_altru"
+        },
+        {
+          "text": "Self-centric lean",
+          "target_node_id": "axis3_reflection_self"
+        }
+      ],
+      "signals": [],
+      "routing_rules": "Read the last two selections from axis3_q3 and axis3_q4. If both selected options include [axis3:altru], route to axis3_reflection_altru. Otherwise route to axis3_reflection_self."
+    },
+    {
+      "id": "axis3_reflection_altru",
+      "type": "reflection",
+      "text": "You widened your radius. Preserve this by setting one clear boundary so contribution remains sustainable.",
+      "options": [
+        {
+          "text": "Continue",
+          "target_node_id": "summary_eod"
+        }
+      ],
+      "signals": [
+        "axis3:altru"
+      ]
+    },
+    {
+      "id": "axis3_reflection_self",
+      "type": "reflection",
+      "text": "Self-protection can be valid. Expand your radius tomorrow by naming one action that benefits someone beyond you.",
+      "options": [
+        {
+          "text": "Continue",
+          "target_node_id": "summary_eod"
+        }
+      ],
+      "signals": [
+        "axis3:self"
+      ]
+    },
+    {
+      "id": "summary_eod",
+      "type": "summary",
+      "text": "Session complete. Review your pattern signals across Locus, Orientation, and Radius, then commit one specific next-day behavior.",
+      "options": [
+        {
+          "text": "Finish",
+          "target_node_id": "end_eod"
+        }
+      ],
+      "signals": []
+    },
+    {
+      "id": "end_eod",
+      "type": "end",
+      "text": "Reflection saved. See you tomorrow.",
+      "options": [],
+      "signals": []
+    }
+  ]
+}
